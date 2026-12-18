@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: booking-app
+    runtime: node
+    buildCommand: npm run build
+    startCommand: npm start
