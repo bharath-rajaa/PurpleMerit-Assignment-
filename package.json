@@ -1,0 +1,8 @@
+{
+  "name": "creator-booking-app",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix client ci && npm --prefix server ci && npm --prefix client run build",
+    "start": "npm --prefix server start"
+  }
+}

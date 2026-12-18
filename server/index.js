@@ -1,8 +1,11 @@
 import express from 'express';
 import { randomUUID } from 'node:crypto';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const app = express();
 app.use(express.json());
+const clientDist = join(dirname(fileURLToPath(import.meta.url)), '../client/dist');
 
 // Mock data, held in memory (resets on restart)
 const user = { email: 'demo@example.com', password: 'demo1234', name: 'Demo User' };
@@ -36,4 +39,8 @@ app.post('/api/bookings', (req, res) => {
   res.status(201).json(booking);
 });
 
-app.listen(4000, () => console.log('API on http://localhost:4000'));
+app.use(express.static(clientDist));
+app.get('*', (req, res) => res.sendFile(join(clientDist, 'index.html')));
+
+const port = process.env.PORT || 4000;
+app.listen(port, () => console.log(`Server listening on port ${port}`));
